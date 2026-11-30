@@ -9,6 +9,8 @@ import { ConfigModule } from '@nestjs/config';
 import { PrismaModule } from './prisma/prisma.module.js';
 import {ScheduleModule} from '@nestjs/schedule'
 import { LoggingMiddleware } from './common/middlewares/loger.middleware.js';
+import { AuthModule } from './auth/auth.module.js';
+import { AuthModule } from './auth/auth.module.js';
 
 @Module({
   imports: [
@@ -18,7 +20,7 @@ import { LoggingMiddleware } from './common/middlewares/loger.middleware.js';
       isGlobal: true
     }),
     
-    TemplateModule, TasksModule, UserModule, PrismaModule],
+    TemplateModule, TasksModule, UserModule, PrismaModule, AuthModule],
   controllers: [AppController],
   providers: [AppService],
 })

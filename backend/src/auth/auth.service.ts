@@ -1,12 +1,11 @@
 import { ConflictException, Injectable, NotFoundException } from '@nestjs/common';
-import { UserDto } from './dto/user.dto.js';
 import { PrismaService } from '../prisma/prisma.service.js';
+import { RegisterDto } from './dto/register.dto.js';
 import bcrypt from 'bcrypt'
-import { dot } from 'node:test/reporters';
 
 @Injectable()
-export class UserService {
 
+export class AuthService {
     constructor(private readonly prismaService: PrismaService){}
 
     async findUser(login: string){
@@ -28,7 +27,7 @@ export class UserService {
         return users
     }
 
-    async createAcount(dto: UserDto){
+    async createAcount(dto: RegisterDto){
 
         const {login, password, timezone} = dto
         

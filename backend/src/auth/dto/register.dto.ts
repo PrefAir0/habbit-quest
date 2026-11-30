@@ -1,7 +1,7 @@
 import { IsNotEmpty, IsString, MaxLength, MinLength } from 'class-validator'
 
-export class UserDto{
-
+export class RegisterDto{
+    
     @IsString({message: 'Логин должен быть строкой'})
     @IsNotEmpty({message: 'Логин обязателен для заполнения'})
     @MaxLength(50, {message: 'Слишком длинный логин (более 50 символов)'})
@@ -16,4 +16,5 @@ export class UserDto{
 
     // TODO Добавить валидацию timezone
     timezone: string
+    
 }
