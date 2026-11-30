@@ -15,7 +15,7 @@ export class AllExeptionFilter implements ExceptionFilter{
             ? exception.getStatus(): 500;
 
         const message = exception instanceof HttpException
-            ? exception.message
+            ? exception.getResponse()
             : 'Internal server error'
 
         this.logger.error(message)

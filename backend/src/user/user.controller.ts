@@ -1,4 +1,4 @@
-import { Body, Controller, Get, HttpCode, HttpStatus, Post } from '@nestjs/common';
+import { Body, Controller, Get, HttpCode, HttpStatus, Param, Post } from '@nestjs/common';
 import { UserService } from './user.service.js';
 
 import { UserDto } from './dto/user.dto.js';
@@ -7,9 +7,11 @@ import { UserDto } from './dto/user.dto.js';
 export class UserController {
   constructor(private readonly userService: UserService) {}
 
-  @Get('all')
-  findAll(){
-    return this.userService.findAll()
+
+  @Get('login/:login')
+  @HttpCode(HttpStatus.FOUND)
+  searchUser(@Param('login') login: string ){
+    return this.userService.findUser(login)
   }
 
   @Post('reg')

@@ -1,18 +1,32 @@
-import { ConflictException, Injectable } from '@nestjs/common';
+import { ConflictException, Injectable, NotFoundException } from '@nestjs/common';
 import { UserDto } from './dto/user.dto.js';
 import { PrismaService } from '../prisma/prisma.service.js';
+import bcrypt from 'bcrypt'
+import { dot } from 'node:test/reporters';
 
 @Injectable()
 export class UserService {
 
     constructor(private readonly prismaService: PrismaService){}
 
+    async findUser(login: string){
 
-    // async findAll(){
-    //     const users = await this.prismaService.user.findMany({ })
+        const user = await this.prismaService.user.findUnique({
+            where: {
+                login: login
+            }
+        })
 
-    //     return users
-    // }
+        if (!user) throw new NotFoundException
+
+        return user
+    }
+
+    async findAll(){
+        const users = await this.prismaService.user.findMany({ })
+
+        return users
+    }
 
     async createAcount(dto: UserDto){
 
@@ -31,7 +45,7 @@ export class UserService {
         const user = await this.prismaService.user.create({
         data:{
             login: login,
-            password: password,
+            password: await bcrypt.hash(password, 12),
             timezone: timezone
         }})
 
