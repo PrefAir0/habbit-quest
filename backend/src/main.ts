@@ -3,9 +3,12 @@ import { AppModule } from './app.module.js';
 import { ValidationPipe } from '@nestjs/common';
 import { AllExeptionFilter } from './common/filters/all-exceptions.filter.js';
 import {SwaggerModule, DocumentBuilder} from '@nestjs/swagger'
+import cookieParser from 'cookie-parser'
 
 async function bootstrap() {
   const app = await NestFactory.create(AppModule);
+
+  app.use(cookieParser());
 
   app.useGlobalPipes(new ValidationPipe())
 
