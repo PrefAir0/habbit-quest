@@ -6,6 +6,11 @@ export async function getJWTConfig(ConfigService: ConfigService): Promise<JwtMod
         secret: ConfigService.getOrThrow<string>('JWT_SECRET'),
         signOptions: {
             algorithm: "HS256",           
+        },
+        verifyOptions: {
+            algorithms: ['HS256'],
+            ignoreExpiration: false
         }
     };
+
 }
