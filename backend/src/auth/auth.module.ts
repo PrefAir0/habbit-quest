@@ -5,13 +5,14 @@ import { JwtModule } from '@nestjs/jwt';
 import { ConfigModule, ConfigService } from '@nestjs/config';
 import { getJWTConfig } from '../config/jwt.config.js';
 
-@Module({
-  imports: [
-    JwtModule.registerAsync({
+const connectJWTModule = JwtModule.registerAsync({
       imports: [ConfigModule],
       inject: [ConfigService],
       useFactory: getJWTConfig
-  })],
+  })
+
+@Module({
+  imports: [connectJWTModule],
   controllers: [AuthController],
   providers: [AuthService],
 })
