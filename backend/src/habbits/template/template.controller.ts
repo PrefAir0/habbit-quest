@@ -8,15 +8,14 @@ export class TemplateController {
 
 
 
-  @Get('/all')
-  findAll(){
-    return this.templateService.findAll()
+  @Get('/all/:id')
+  findAll(@Param('id') id:string){
+    return this.templateService.findAll(id)
   }
 
-
-  @Get(':id')
-  findById(@Param('id') id: string){
-    return this.templateService.findById(id)
+  @Get(':userId/:id')
+  findById(@Param('userId') userID: string, @Param('id') id: string){
+    return this.templateService.findById(userID, id)
   }
 
   @Post('/create')

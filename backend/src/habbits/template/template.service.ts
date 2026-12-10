@@ -2,15 +2,17 @@ import { Injectable, NotFoundException } from '@nestjs/common';
 import { PrismaService } from '../../prisma/prisma.service.js';
 import { TemplateDto } from './dto/template.dto.js';
 import { Templates } from '@prisma/client';
+import { error } from 'console';
 
 @Injectable()
 export class TemplateService {
     constructor(private readonly prismaService: PrismaService){}
 
 
-    async findById(id: string){
+    async findById(userID:string, id: string){
         const template = await this.prismaService.templates.findUnique({
             where: {
+                userID,
                 id
             }
         })
@@ -46,8 +48,16 @@ export class TemplateService {
         return template
     }
 
-    async findAll(){
-        return await this.prismaService.templates.findMany()
+    async findAll(id: string){
+        const template =  await this.prismaService.templates.findMany({
+            where: {
+                userID: id
+            }
+        })
+
+        if (!template){
+            throw new NotFoundException("Шаблоны не найдены")
+        }
     }
 
 

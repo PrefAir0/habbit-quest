@@ -7,11 +7,6 @@ import { TaskDto } from './dto/tasks.dto.js';
 export class TasksController {
   constructor(private readonly tasksService: TasksService) {}
 
-  @Get("all")
-  findAll(){
-    return this.tasksService.findAll()
-  }
-
   @Patch("reset_status/:id")
   statusReset(@Param('id') id: string, @Body() dto: TaskDto){
     return this.tasksService.statusReset(id, dto)
