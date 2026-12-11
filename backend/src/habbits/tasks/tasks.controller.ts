@@ -11,4 +11,9 @@ export class TasksController {
   statusReset(@Param('id') id: string, @Body() dto: TaskDto){
     return this.tasksService.statusReset(id, dto)
   }
+
+  @Get('/:userId')
+  findAllTask(@Param('authToken') userId: string){
+    return this.tasksService.findAll(userId)
+  }
 }

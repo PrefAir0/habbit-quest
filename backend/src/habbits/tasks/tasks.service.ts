@@ -20,10 +20,18 @@ export class TasksService {
         return task
     }
 
-    async findAll(){
+    async findAll(userId: string){
         return await this.prismaService.quests.findMany({
+            where: {
+                template: {
+                    userID: userId
+                }
+            },
             orderBy:{
                 date: 'desc'
+            },
+            include: {
+                template:{}
             }
         })
     }
