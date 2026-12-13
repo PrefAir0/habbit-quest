@@ -6,7 +6,7 @@ import { ConfigService } from '@nestjs/config';
 import {JwtService} from '@nestjs/jwt'
 import { JwtoPayLoad } from './interfaces/jwt.interface.js';
 import type {StringValue} from 'ms'
-import { loginDto } from './dto/login.dto.js';
+import { LoginDto } from './dto/login.dto.js';
 import type { Response, Request } from 'express';
 import { isDev } from '../utils/is-dev.util.js';
 @Injectable()
@@ -26,7 +26,7 @@ export class AuthService {
         this.COOKIE_DOMAIN = configService.getOrThrow<string>('COOKIE_DOMAIN')
     }
 
-    async login(res: Response, dto: loginDto){
+    async login(res: Response, dto: LoginDto){
         
         const {login, password} = dto
 
