@@ -34,7 +34,7 @@ model Templates {
   quest Quests[] @relation("template_quests")
 
   userID String
-  user User @relation("template_profile", fields: [userID], references: [login], onDelete: Cascade)
+  user User @relation("template_profile", fields: [userID], references: [id], onDelete: Cascade)
 
   completed_count Int @default(0) @map("completed_count")
   interval Int @default(1) @map("days_interval")
