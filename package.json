@@ -1,0 +1,30 @@
+{
+  "name": "habbit-quest",
+  "version": "1.0.0",
+  "description": "habbit-quest starter",
+  "homepage": "https://github.com/PrefAir0/habbit-quest#readme",
+  "bugs": {
+    "url": "https://github.com/PrefAir0/habbit-quest/issues"
+  },
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/PrefAir0/habbit-quest.git"
+  },
+  "license": "ISC",
+  "author": "PrefAir0",
+  "type": "commonjs",
+  "main": "index.js",
+  "scripts": {
+    "install:all": "npm install && npm --prefix backend install && npm --prefix frontend install",
+    "dev": "concurrently -n BACK,FRONT -c violet,green \"npm --prefix backend run start --watch\" \" npm --prefix frontend run dev \"",
+    "dev:backend": "concurrently -n BACK -c violet \" npm --prefix backend run start \"",
+    "dev:frontend": "concurrently -n FRONT -c green \" npm --prefix frontend run dev \"" ,
+    "db:up": "docker compose up -d --wait",
+    "db:down": "docker compose down",
+    "db:reset": "docker compose down -v && docker compose up -d --wait",
+    "db:logs": "docker compose logs -f postgres_db"
+  },
+  "devDependencies": {
+    "concurrently": "^10.1.0"
+  }
+}
