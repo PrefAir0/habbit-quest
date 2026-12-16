@@ -2,7 +2,7 @@ import { ConflictException, Injectable, NotFoundException } from '@nestjs/common
 import { PrismaService } from '../../prisma/prisma.service.js';
 import { TaskDto } from './dto/tasks.dto.js';
 import { interval, NotFoundError } from 'rxjs';
-import { PrismaClient, Quests } from '@prisma/client';
+import { PrismaClient, Quests, questStatus } from '@prisma/client';
 
 @Injectable()
 export class TasksService {
@@ -42,6 +42,8 @@ export class TasksService {
             where: {id},
             data: dto
         })
+
+        if (task.status == questStatus.NOTCOMPLATED){throw new ConflictException("Статус квесте уже был изменен")}
 
         if (!task){ throw new NotFoundException}
 
