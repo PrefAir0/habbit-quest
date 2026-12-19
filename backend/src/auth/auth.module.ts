@@ -3,17 +3,21 @@ import { AuthService } from './auth.service.js';
 import { AuthController } from './auth.controller.js';
 import { JwtModule } from '@nestjs/jwt';
 import { ConfigModule, ConfigService } from '@nestjs/config';
-import { getJWTConfig } from '../config/jwt.config.js';
 
-const connectJWTModule = JwtModule.registerAsync({
-      imports: [ConfigModule],
-      inject: [ConfigService],
-      useFactory: getJWTConfig
-  })
+import { JwtStrategy } from './strategies/jwt.strategy.js';
+import { PassportModule } from '@nestjs/passport';
+import { getJwtConfig } from '../config/jwt.config.js';
+
 
 @Module({
-  imports: [connectJWTModule],
+  imports: [
+    PassportModule, 
+    JwtModule.registerAsync({
+      imports: [ConfigModule],
+      useFactory: getJwtConfig,
+      inject: [ConfigService],
+  })],
   controllers: [AuthController],
-  providers: [AuthService],
+  providers: [AuthService, JwtStrategy],
 })
 export class AuthModule {}

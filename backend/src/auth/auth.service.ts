@@ -114,6 +114,20 @@ export class AuthService {
         return{accesToken}
     }
 
+    async validate(id : string){
+        const user = await this.prismaService.user.findUnique({
+            where:{
+                id,
+            },
+        })
+
+        if (!user){
+            throw new NotFoundException('Пользователь не найден')
+        }
+
+        return(user)
+    }
+
     private generateToken(id:string){
         const payload: JwtoPayLoad = { id };
 
