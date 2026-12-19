@@ -1,10 +1,13 @@
-import { Body, Controller, Get, HttpCode, HttpStatus, Param, Post, Req, Res } from '@nestjs/common';
+import { Body, Controller, Get, HttpCode, HttpStatus, Param, Post, Req, Res, UseGuards } from '@nestjs/common';
 import { AuthService } from './auth.service.js';
 import { RegisterDto } from './dto/register.dto.js';
 import { LoginDto } from './dto/login.dto.js';
 import type { Response, Request } from 'express';
-import { PassThrough } from 'stream';
-import { ApiOperation } from '@nestjs/swagger';
+import { ApiOperation } from '@nestjs/swagger';import { AuthGuard } from '@nestjs/passport';
+import { Authorization } from './decorators/authorization.decorator.js';
+import { Authorized } from './decorators/authorized.decorator.js';
+import type { User } from '@prisma/client';
+;
 
 @Controller('auth')
 export class AuthController {
@@ -51,7 +54,15 @@ export class AuthController {
     return this.authService.logout(res)
   }
 
-
+  @ApiOperation({
+    summary: "Запрос информации о пользователе по токену"
+  })
+  @Authorization()
+  @Get('@me')
+  @HttpCode(HttpStatus.OK)
+  async me(@Authorized() user: User){
+    return user;
+  }
 }
 
 

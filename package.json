@@ -18,7 +18,7 @@
     "install:all": "npm install && npm --prefix backend install && npm --prefix frontend install",
     "dev": "concurrently -n BACK,FRONT -c violet,green \"npm --prefix backend run start --watch\" \" npm --prefix frontend run dev \"",
     "dev:backend": "concurrently -n BACK -c violet \" npm --prefix backend run start \"",
-    "dev:frontend": "concurrently -n FRONT -c green \" npm --prefix frontend run dev \"" ,
+    "dev:frontend": "concurrently -n FRONT -c green \" npm --prefix frontend run dev \"",
     "db:up": "docker compose up -d --wait",
     "db:down": "docker compose down",
     "db:reset": "docker compose down -v && docker compose up -d --wait",
@@ -26,5 +26,12 @@
   },
   "devDependencies": {
     "concurrently": "^10.1.0"
+  },
+  "dependencies": {
+    "@nestjs/passport": "^12.0.2",
+    "@types/passport": "^1.0.17",
+    "@types/passport-jwt": "^4.0.2",
+    "passport": "^0.7.0",
+    "passport-jwt": "^4.0.1"
   }
 }
